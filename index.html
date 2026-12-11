@@ -1,437 +1,461 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Life Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruya Edit</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="app">
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home">Ruya <span>Edit</span></a>
 
-    <!-- SIDEBAR: stays visible on every page -->
-    <aside class="sidebar">
-        <div class="logo">
-            <span class="logo-icon">✿</span>
-            <h2>My Space</h2>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="home">Home</button>
+      <button class="nav-link" data-page="calendar">Calendar</button>
+      <button class="nav-link" data-page="planner">Planner</button>
+      <button class="nav-link" data-page="lifestyle">Lifestyle</button>
+      <button class="nav-link" data-page="finance">Finance</button>
+      <button class="nav-link" data-page="fitness">Fitness</button>
+      <button class="nav-link" data-page="school">School</button>
+      <button class="nav-link" data-page="goals">Goals</button>
+      <button class="nav-link" data-page="vision">Vision board</button>
+    </nav>
+
+    <div class="topbar-right">
+      <span id="todayText" class="today-text"></span>
+      <button class="icon-button" id="themeButton" title="Change theme" aria-label="Change theme">◐</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HOME PAGE -->
+    <section class="page active" id="home">
+      <div class="welcome-section">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL SPACE</p>
+          <h1>Welcome to your <span>Ruya Edit.</span></h1>
+          <p class="muted">A little space to organise your days, focus on your goals and make time for what matters.</p>
+        </div>
+        <div class="date-card">
+          <span class="eyebrow">TODAY</span>
+          <strong id="homeDate"></strong>
+          <span id="homeDay"></span>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR OVERVIEW</p>
+          <h2>A look at your day</h2>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-icon">☑</span>
+          <p>Tasks completed</p>
+          <strong id="completedCount">0</strong>
+          <small id="taskCountText">0 tasks in total</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon">♡</span>
+          <p>Upcoming events</p>
+          <strong id="eventCount">0</strong>
+          <small>Saved in your calendar</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon">✦</span>
+          <p>Goals</p>
+          <strong id="goalCount">0</strong>
+          <small>Goals you're working towards</small>
+        </article>
+      </div>
+
+      <div class="two-column">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">DON'T FORGET</p>
+              <h3>Today's events</h3>
+            </div>
+            <button class="text-button" data-go="calendar">Open calendar →</button>
+          </div>
+          <div id="homeEvents" class="empty-message">No events planned for today yet.</div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">STAY ON TRACK</p>
+              <h3>Today's tasks</h3>
+            </div>
+            <button class="text-button" data-go="planner">Open planner →</button>
+          </div>
+          <div id="homeTasks" class="empty-message">No tasks added yet.</div>
+        </article>
+      </div>
+
+      <article class="quote-panel">
+        <p class="eyebrow">A LITTLE REMINDER</p>
+        <h2>You don't have to do everything at once.</h2>
+        <p>Small steps still move you forward.</p>
+      </article>
+    </section>
+
+    <!-- CALENDAR PAGE -->
+    <section class="page" id="calendar">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">PLAN AHEAD</p>
+          <h1>Your calendar</h1>
+          <p class="muted">Choose a date to view your plans or add something new.</p>
+        </div>
+      </div>
+
+      <article class="panel calendar-panel">
+        <div class="calendar-toolbar">
+          <button class="outline-button" id="prevMonth" aria-label="Previous month">←</button>
+          <h2 id="monthLabel">Month Year</h2>
+          <button class="outline-button" id="nextMonth" aria-label="Next month">→</button>
+          <button class="text-button today-button" id="todayButton">Today</button>
         </div>
 
-        <p class="menu-title">MENU</p>
-
-        <nav>
-            <button class="nav-link active" data-page="home">⌂ Home</button>
-            <button class="nav-link" data-page="planner">▦ Daily planner</button>
-            <button class="nav-link" data-page="habits">♡ Habit tracker</button>
-            <button class="nav-link" data-page="life">✧ The life I love</button>
-            <button class="nav-link" data-page="goals">◎ My goals</button>
-            <button class="nav-link" data-page="vision">☁ Vision board</button>
-            <button class="nav-link" data-page="cool">☆ Cool things</button>
-            <button class="nav-link" data-page="progress">↗ Progress</button>
-            <button class="nav-link" data-page="settings">⚙ Settings</button>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <p>A little progress every day ✿</p>
+        <div class="calendar-legend">
+          <span><i class="legend-dot school"></i> School</span>
+          <span><i class="legend-dot fitness"></i> Fitness</span>
+          <span><i class="legend-dot personal"></i> Personal</span>
+          <span><i class="legend-dot other"></i> Other</span>
         </div>
-    </aside>
 
+        <div class="calendar-weekdays">
+          <div>Mon</div><div>Tue</div><div>Wed</div>
+          <div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </article>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
+      <div class="calendar-bottom">
+        <article class="panel selected-day-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR PLANS</p>
+              <h3 id="selectedDateLabel">Selected date</h3>
+            </div>
+          </div>
+          <div id="dayEntries" class="entry-list">
+            <p class="empty-message">Select a date to see its events.</p>
+          </div>
+        </article>
 
-        <!-- HOME PAGE -->
-        <section class="page active" id="home">
+        <article class="panel event-form-panel">
+          <p class="eyebrow">ADD TO YOUR CALENDAR</p>
+          <h3 id="eventFormHeading">Add an event</h3>
 
-            <div class="welcome">
-                <div>
-                    <p class="eyebrow">YOUR PERSONAL SPACE</p>
-                    <h1>Welcome back! <span>♡</span></h1>
-                    <p class="subtitle">Make today a little more meaningful.</p>
-                </div>
-                <div class="date-box" id="todayDate"></div>
+          <form id="eventForm">
+            <label for="eventTitle">Event name</label>
+            <input id="eventTitle" type="text" placeholder="e.g. Lecture, appointment..." required>
+
+            <div class="form-row">
+              <div>
+                <label for="eventStartTime">Start time</label>
+                <input id="eventStartTime" type="time">
+              </div>
+              <div>
+                <label for="eventEndTime">End time <span class="optional">(optional)</span></label>
+                <input id="eventEndTime" type="time">
+              </div>
             </div>
 
-            <div class="stats-grid">
-                <div class="stat-card pink">
-                    <span>♡</span>
-                    <p>Tasks completed</p>
-                    <h2 id="completedCount">0</h2>
-                </div>
+            <label for="eventCategory">Category</label>
+            <select id="eventCategory">
+              <option value="personal">Personal</option>
+              <option value="school">School</option>
+              <option value="fitness">Fitness</option>
+              <option value="other">Other</option>
+            </select>
 
-                <div class="stat-card purple">
-                    <span>✧</span>
-                    <p>Tasks remaining</p>
-                    <h2 id="remainingCount">0</h2>
-                </div>
+            <button class="primary-button full-button" type="submit" id="eventSubmitButton">Add event</button>
+            <button class="text-button cancel-edit hidden" type="button" id="cancelEventEdit">Cancel editing</button>
+          </form>
+        </article>
+      </div>
+    </section>
 
-                <div class="stat-card yellow">
-                    <span>☆</span>
-                    <p>My goals</p>
-                    <h2 id="goalCount">0</h2>
-                </div>
+    <!-- PLANNER PAGE -->
+    <section class="page" id="planner">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">MAKE IT HAPPEN</p>
+          <h1>Your planner</h1>
+          <p class="muted">Keep track of the little things you want to get done.</p>
+        </div>
+      </div>
 
-                <div class="stat-card green">
-                    <span>☁</span>
-                    <p>Habits completed</p>
-                    <h2 id="habitCount">0</h2>
-                </div>
-            </div>
+      <article class="panel">
+        <p class="eyebrow">DAILY TO-DO LIST</p>
+        <h3>What needs doing?</h3>
+        <form class="add-item-form" data-list-form="planner">
+          <input type="text" placeholder="Add a task..." required>
+          <button class="primary-button" type="submit">Add task</button>
+        </form>
+        <div id="plannerList" class="task-list"></div>
+      </article>
 
-            <div class="dashboard-grid">
+      <article class="panel notes-panel">
+        <p class="eyebrow">THOUGHTS & NOTES</p>
+        <h3>A place for your thoughts</h3>
+        <textarea id="plannerNotes" rows="7" placeholder="Write down anything you want to remember..."></textarea>
+        <div class="notes-actions">
+          <button class="outline-button" id="plannerSpeak" type="button">🎙 Start listening</button>
+          <button class="primary-button" id="savePlannerNotes" type="button">Save notes</button>
+        </div>
+        <p class="small-muted" id="plannerNoteStatus">Notes are saved in this browser when you click Save notes.</p>
+      </article>
+    </section>
 
-                <div class="panel">
-                    <div class="panel-heading">
-                        <div>
-                            <p class="eyebrow">STAY ON TRACK</p>
-                            <h2>Today's tasks</h2>
-                        </div>
-                        <span class="small-icon">✧</span>
-                    </div>
+    <!-- LIFESTYLE PAGE -->
+    <section class="page" id="lifestyle">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">EVERYDAY LIFE</p>
+          <h1>Lifestyle</h1>
+          <p class="muted">Keep your everyday lists and plans in one place.</p>
+        </div>
+      </div>
 
-                    <form id="homeTaskForm" class="add-form">
-                        <input type="text" id="homeTaskInput"
-                               placeholder="Add something to do..." required>
-                        <button type="submit" class="add-button">+</button>
-                    </form>
+      <div class="content-grid">
+        <article class="panel">
+          <p class="eyebrow">SHOPPING</p>
+          <h3>Shopping list</h3>
+          <form class="add-item-form" data-list-form="shopping">
+            <input type="text" placeholder="Add something to buy..." required>
+            <button class="primary-button" type="submit">Add</button>
+          </form>
+          <div id="shoppingList" class="task-list"></div>
+        </article>
 
-                    <ul id="homeTaskList" class="task-list"></ul>
-                </div>
+        <article class="panel">
+          <p class="eyebrow">GROCERIES</p>
+          <h3>Grocery list</h3>
+          <form class="add-item-form" data-list-form="groceries">
+            <input type="text" placeholder="Add a grocery item..." required>
+            <button class="primary-button" type="submit">Add</button>
+          </form>
+          <div id="groceriesList" class="task-list"></div>
+        </article>
 
-                <div class="panel calendar-panel">
-                    <div class="panel-heading">
-                        <div>
-                            <p class="eyebrow">PLAN YOUR MONTH</p>
-                            <h2 id="calendarMonth"></h2>
-                        </div>
-                        <div class="calendar-controls">
-                            <button id="prevMonth" aria-label="Previous month">‹</button>
-                            <button id="nextMonth" aria-label="Next month">›</button>
-                        </div>
-                    </div>
+        <article class="panel">
+          <p class="eyebrow">LITTLE THINGS</p>
+          <h3>Things to remember</h3>
+          <form class="add-item-form" data-list-form="remember">
+            <input type="text" placeholder="Add a reminder..." required>
+            <button class="primary-button" type="submit">Add</button>
+          </form>
+          <div id="rememberList" class="task-list"></div>
+        </article>
 
-                    <div class="calendar-grid" id="calendarDays"></div>
-                </div>
+        <article class="panel">
+          <p class="eyebrow">YOUR NOTES</p>
+          <h3>Life notes</h3>
+          <textarea id="lifeNotes" rows="6" placeholder="Write anything you want to keep here..."></textarea>
+          <button class="primary-button notes-save-button" id="saveLifeNotes">Save notes</button>
+          <p class="small-muted" id="lifeNoteStatus"></p>
+        </article>
+      </div>
+    </section>
 
-            </div>
+    <!-- FINANCE PAGE -->
+    <section class="page" id="finance">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">MONEY MATTERS</p>
+          <h1>Finance</h1>
+          <p class="muted">Keep a simple record of your spending and savings.</p>
+        </div>
+      </div>
 
-            <div class="panel schedule-panel">
-                <div class="panel-heading">
-                    <div>
-                        <p class="eyebrow">MAKE TIME FOR WHAT MATTERS</p>
-                        <h2>My daily schedule</h2>
-                    </div>
-                    <button class="text-button" data-go="planner">View planner →</button>
-                </div>
+      <div class="stats-grid finance-stats">
+        <article class="stat-card">
+          <p>Total income</p>
+          <strong id="totalIncome">€0.00</strong>
+        </article>
+        <article class="stat-card">
+          <p>Total expenses</p>
+          <strong id="totalExpenses">€0.00</strong>
+        </article>
+        <article class="stat-card">
+          <p>Money remaining</p>
+          <strong id="moneyRemaining">€0.00</strong>
+        </article>
+      </div>
 
-                <div class="schedule-list">
-                    <div class="schedule-item">
-                        <span>08:00</span>
-                        <div><strong>Morning routine</strong><p>Start the day slowly</p></div>
-                    </div>
-                    <div class="schedule-item">
-                        <span>10:00</span>
-                        <div><strong>Study time</strong><p>Focus on your priorities</p></div>
-                    </div>
-                    <div class="schedule-item">
-                        <span>14:00</span>
-                        <div><strong>Personal time</strong><p>Make time for yourself</p></div>
-                    </div>
-                </div>
-            </div>
+      <div class="two-column">
+        <article class="panel">
+          <p class="eyebrow">ADD A TRANSACTION</p>
+          <h3>Record your money</h3>
+          <form id="financeForm">
+            <label for="financeDescription">Description</label>
+            <input id="financeDescription" type="text" placeholder="e.g. Part-time job, lunch..." required>
+            <label for="financeAmount">Amount (€)</label>
+            <input id="financeAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+            <label for="financeType">Type</label>
+            <select id="financeType">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+            <button class="primary-button full-button" type="submit">Add transaction</button>
+          </form>
+        </article>
 
-            <div class="panel">
-                <div class="panel-heading">
-                    <div>
-                        <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
-                        <h2>Other parts of my life</h2>
-                    </div>
-                </div>
+        <article class="panel">
+          <p class="eyebrow">YOUR RECORDS</p>
+          <h3>Recent transactions</h3>
+          <div id="financeList" class="entry-list"></div>
+        </article>
+      </div>
+    </section>
 
-                <div class="folder-grid">
-                    <button class="folder-card folder-pink" data-folder="Personal Growth">
-                        <span>🌷</span><strong>Personal Growth</strong><small>Learn and improve</small>
-                    </button>
-                    <button class="folder-card folder-purple" data-folder="Self Care">
-                        <span>🧸</span><strong>Self Care</strong><small>Look after yourself</small>
-                    </button>
-                    <button class="folder-card folder-yellow" data-folder="Education">
-                        <span>📚</span><strong>Education</strong><small>Study and learning</small>
-                    </button>
-                    <button class="folder-card folder-green" data-folder="Lifestyle">
-                        <span>🌿</span><strong>Lifestyle</strong><small>Your everyday life</small>
-                    </button>
-                    <button class="folder-card folder-blue" data-folder="Dreams">
-                        <span>☁️</span><strong>Dreams</strong><small>Things you wish for</small>
-                    </button>
-                    <button class="folder-card folder-orange" data-folder="Relationships">
-                        <span>♡</span><strong>Relationships</strong><small>People who matter</small>
-                    </button>
-                </div>
-            </div>
+    <!-- FITNESS PAGE -->
+    <section class="page" id="fitness">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">MAKE TIME FOR YOU</p>
+          <h1>Fitness</h1>
+          <p class="muted">Plan activities and keep track of what you want to do.</p>
+        </div>
+      </div>
 
-        </section>
+      <article class="panel">
+        <p class="eyebrow">ACTIVITY LIST</p>
+        <h3>Your fitness plans</h3>
+        <form class="add-item-form" data-list-form="fitness">
+          <input type="text" placeholder="Add an activity..." required>
+          <button class="primary-button" type="submit">Add activity</button>
+        </form>
+        <div id="fitnessList" class="task-list"></div>
+      </article>
 
+      <article class="panel">
+        <p class="eyebrow">FITNESS NOTES</p>
+        <h3>Ideas and reminders</h3>
+        <textarea id="fitnessNotes" rows="6" placeholder="Write down activities, ideas or reminders..."></textarea>
+        <button class="primary-button notes-save-button" id="saveFitnessNotes">Save notes</button>
+        <p class="small-muted" id="fitnessNoteStatus"></p>
+      </article>
+    </section>
 
-        <!-- DAILY PLANNER -->
-        <section class="page" id="planner">
-            <div class="page-heading">
-                <p class="eyebrow">ORGANISE YOUR DAY</p>
-                <h1>Daily planner ♡</h1>
-                <p class="subtitle">Write down what you need to get done.</p>
-            </div>
+    <!-- SCHOOL PAGE -->
+    <section class="page" id="school">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">STUDY SPACE</p>
+          <h1>School</h1>
+          <p class="muted">Keep your assignments, study tasks and deadlines organised.</p>
+        </div>
+      </div>
 
-            <div class="panel">
-                <h2>My planner notes</h2>
-                <textarea class="voice-area" data-key="plannerNotes"
-                    placeholder="What is on your mind today?"></textarea>
-                <button class="save-button" data-save="plannerNotes">Save notes</button>
-                <button class="mic-button" data-mic="plannerNotes">🎙 Speak instead</button>
-            </div>
+      <article class="panel">
+        <p class="eyebrow">ASSIGNMENTS & STUDY TASKS</p>
+        <h3>Your school list</h3>
+        <form class="add-item-form" data-list-form="school">
+          <input type="text" placeholder="Add an assignment or study task..." required>
+          <button class="primary-button" type="submit">Add task</button>
+        </form>
+        <div id="schoolList" class="task-list"></div>
+      </article>
 
-            <div class="panel">
-                <h2>My task list</h2>
-                <form id="plannerTaskForm" class="add-form">
-                    <input id="plannerTaskInput" placeholder="Add a task..." required>
-                    <button class="add-button">+</button>
-                </form>
-                <ul id="plannerTaskList" class="task-list"></ul>
-            </div>
-        </section>
+      <article class="panel">
+        <p class="eyebrow">CLASS NOTES</p>
+        <h3>Study notes</h3>
+        <textarea id="schoolNotes" rows="7" placeholder="Write down important information..."></textarea>
+        <button class="primary-button notes-save-button" id="saveSchoolNotes">Save notes</button>
+        <p class="small-muted" id="schoolNoteStatus"></p>
+      </article>
+    </section>
 
+    <!-- GOALS PAGE -->
+    <section class="page" id="goals">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">THINK BIG, START SMALL</p>
+          <h1>Your goals</h1>
+          <p class="muted">Write down what you're working towards.</p>
+        </div>
+      </div>
 
-        <!-- HABIT TRACKER -->
-        <section class="page" id="habits">
-            <div class="page-heading">
-                <p class="eyebrow">SMALL STEPS ADD UP</p>
-                <h1>Habit tracker ✧</h1>
-                <p class="subtitle">Keep track of the habits you want to build.</p>
-            </div>
+      <article class="panel">
+        <p class="eyebrow">GOAL SETTING</p>
+        <h3>Add a new goal</h3>
+        <form id="goalForm" class="add-item-form">
+          <input id="goalInput" type="text" placeholder="What is your goal?" required>
+          <button class="primary-button" type="submit">Add goal</button>
+        </form>
+        <div id="goalList" class="task-list"></div>
+      </article>
+    </section>
 
-            <div class="panel">
-                <h2>My daily habits</h2>
-                <div id="habitList"></div>
-                <form id="habitForm" class="add-form">
-                    <input id="habitInput" placeholder="Add a new habit..." required>
-                    <button class="add-button">+</button>
-                </form>
-            </div>
+    <!-- VISION BOARD PAGE -->
+    <section class="page" id="vision">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">PICTURE YOUR FUTURE</p>
+          <h1>Vision board</h1>
+          <p class="muted">Collect ideas, inspiration and reminders of what you want to work towards.</p>
+        </div>
+      </div>
 
-            <div class="panel">
-                <h2>Habit notes</h2>
-                <textarea class="voice-area" data-key="habitNotes"
-                    placeholder="How are your habits going?"></textarea>
-                <button class="save-button" data-save="habitNotes">Save notes</button>
-                <button class="mic-button" data-mic="habitNotes">🎙 Speak instead</button>
-            </div>
-        </section>
+      <article class="panel">
+        <p class="eyebrow">YOUR INSPIRATION</p>
+        <h3>Make this space yours</h3>
+        <p class="muted">You can add image links and short descriptions to build your own digital vision board.</p>
+        <form id="visionForm">
+          <label for="visionTitle">Title or idea</label>
+          <input id="visionTitle" type="text" placeholder="e.g. Places I want to visit" required>
+          <label for="visionImage">Image URL <span class="optional">(optional)</span></label>
+          <input id="visionImage" type="url" placeholder="Paste an image link">
+          <label for="visionDescription">Description <span class="optional">(optional)</span></label>
+          <textarea id="visionDescription" rows="3" placeholder="Why is this important to you?"></textarea>
+          <button class="primary-button" type="submit">Add to vision board</button>
+        </form>
+      </article>
 
+      <div id="visionGrid" class="vision-grid"></div>
+    </section>
 
-        <!-- THE LIFE I LOVE -->
-        <section class="page" id="life">
-            <div class="page-heading">
-                <p class="eyebrow">MAKE SPACE FOR EVERYTHING</p>
-                <h1>The life I love ♡</h1>
-                <p class="subtitle">Choose an area of your life to organise.</p>
-            </div>
+    <!-- THEME SETTINGS -->
+    <section class="page" id="settings">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">MAKE IT YOURS</p>
+          <h1>Appearance</h1>
+          <p class="muted">Choose the colour palette you want to use.</p>
+        </div>
+      </div>
+      <article class="panel">
+        <h3>Choose a theme</h3>
+        <div class="theme-options">
+          <button class="theme-choice" data-theme="rose">Soft rose</button>
+          <button class="theme-choice" data-theme="cream">Warm cream</button>
+          <button class="theme-choice" data-theme="lavender">Lavender</button>
+          <button class="theme-choice" data-theme="midnight">Midnight blue</button>
+          <button class="theme-choice" data-theme="burgundy">Burgundy luxe</button>
+          <button class="theme-choice" data-theme="gold">Black & gold</button>
+          <button class="theme-choice" data-theme="emerald">Emerald</button>
+          <button class="theme-choice" data-theme="chocolate">Chocolate brown</button>
+        </div>
+      </article>
+    </section>
 
-            <div class="folder-grid">
-                <button class="folder-card folder-pink" data-folder="Personal Growth">
-                    <span>🌷</span><strong>Personal Growth</strong><small>Learn and improve</small>
-                </button>
-                <button class="folder-card folder-purple" data-folder="Self Care">
-                    <span>🧸</span><strong>Self Care</strong><small>Look after yourself</small>
-                </button>
-                <button class="folder-card folder-yellow" data-folder="Education">
-                    <span>📚</span><strong>Education</strong><small>Study and learning</small>
-                </button>
-                <button class="folder-card folder-green" data-folder="Lifestyle">
-                    <span>🌿</span><strong>Lifestyle</strong><small>Your everyday life</small>
-                </button>
-                <button class="folder-card folder-blue" data-folder="Dreams">
-                    <span>☁️</span><strong>Dreams</strong><small>Things you wish for</small>
-                </button>
-                <button class="folder-card folder-orange" data-folder="Relationships">
-                    <span>♡</span><strong>Relationships</strong><small>People who matter</small>
-                </button>
-            </div>
-        </section>
+    <footer class="footer">
+      <span>RUYA EDIT</span>
+      <span>Your space, your pace.</span>
+      <button class="text-button" data-go="settings">Appearance settings</button>
+    </footer>
+  </main>
 
-
-        <!-- INDIVIDUAL FOLDER PAGE -->
-        <section class="page" id="folder">
-            <button class="back-button" data-go="life">← Back to my folders</button>
-
-            <div class="page-heading">
-                <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
-                <h1 id="folderTitle">My folder ♡</h1>
-                <p class="subtitle">Write your thoughts, make lists and keep everything together.</p>
-            </div>
-
-            <div class="panel">
-                <div class="panel-heading">
-                    <h2>My notes</h2>
-                    <span>✎</span>
-                </div>
-
-                <textarea class="voice-area" id="folderNotes"
-                    placeholder="Write anything you want to remember..."></textarea>
-
-                <button class="save-button" id="saveFolderNotes">Save notes</button>
-                <button class="mic-button" data-mic="folderNotes">🎙 Speak instead</button>
-            </div>
-
-            <div class="panel">
-                <div class="panel-heading">
-                    <h2>My list</h2>
-                    <span>♡</span>
-                </div>
-
-                <form id="folderTaskForm" class="add-form">
-                    <input id="folderTaskInput" placeholder="Add something to your list..." required>
-                    <button class="add-button">+</button>
-                </form>
-
-                <ul id="folderTaskList" class="task-list"></ul>
-            </div>
-        </section>
-
-
-        <!-- GOALS -->
-        <section class="page" id="goals">
-            <div class="page-heading">
-                <p class="eyebrow">THINK ABOUT YOUR FUTURE</p>
-                <h1>My goals ✧</h1>
-                <p class="subtitle">Keep your goals somewhere you can always see them.</p>
-            </div>
-
-            <div class="panel">
-                <h2>My goals</h2>
-                <form id="goalForm" class="add-form">
-                    <input id="goalInput" placeholder="Write a goal..." required>
-                    <button class="add-button">+</button>
-                </form>
-                <ul id="goalList" class="task-list"></ul>
-            </div>
-
-            <div class="panel">
-                <h2>Why these goals matter to me</h2>
-                <textarea class="voice-area" data-key="goalNotes"
-                    placeholder="Write about what you want to achieve..."></textarea>
-                <button class="save-button" data-save="goalNotes">Save notes</button>
-                <button class="mic-button" data-mic="goalNotes">🎙 Speak instead</button>
-            </div>
-        </section>
-
-
-        <!-- VISION BOARD -->
-        <section class="page" id="vision">
-            <div class="page-heading">
-                <p class="eyebrow">PICTURE YOUR FUTURE</p>
-                <h1>My vision board ☁</h1>
-                <p class="subtitle">Write down the things you want your future to look like.</p>
-            </div>
-
-            <div class="panel">
-                <h2>My dream life</h2>
-                <textarea class="voice-area" data-key="visionNotes"
-                    placeholder="Describe the life you want to create..."></textarea>
-                <button class="save-button" data-save="visionNotes">Save notes</button>
-                <button class="mic-button" data-mic="visionNotes">🎙 Speak instead</button>
-            </div>
-
-            <div class="panel">
-                <h2>Things I want to experience</h2>
-                <textarea class="voice-area" data-key="visionExperiences"
-                    placeholder="Places to visit, things to try, memories to make..."></textarea>
-                <button class="save-button" data-save="visionExperiences">Save notes</button>
-                <button class="mic-button" data-mic="visionExperiences">🎙 Speak instead</button>
-            </div>
-        </section>
-
-
-        <!-- COOL THINGS -->
-        <section class="page" id="cool">
-            <div class="page-heading">
-                <p class="eyebrow">A LITTLE COLLECTION OF IDEAS</p>
-                <h1>Cool things ☆</h1>
-                <p class="subtitle">Save ideas, inspiration and things you discover.</p>
-            </div>
-
-            <div class="panel">
-                <h2>Things I want to remember</h2>
-                <textarea class="voice-area" data-key="coolNotes"
-                    placeholder="Write your ideas here..."></textarea>
-                <button class="save-button" data-save="coolNotes">Save notes</button>
-                <button class="mic-button" data-mic="coolNotes">🎙 Speak instead</button>
-            </div>
-        </section>
-
-
-        <!-- PROGRESS -->
-        <section class="page" id="progress">
-            <div class="page-heading">
-                <p class="eyebrow">LOOK HOW FAR YOU HAVE COME</p>
-                <h1>Progress & consistency ♡</h1>
-                <p class="subtitle">Every little step counts.</p>
-            </div>
-
-            <div class="stats-grid">
-                <div class="stat-card pink">
-                    <span>♡</span><p>Tasks completed</p>
-                    <h2 id="progressCompleted">0</h2>
-                </div>
-                <div class="stat-card purple">
-                    <span>✧</span><p>Goals added</p>
-                    <h2 id="progressGoals">0</h2>
-                </div>
-                <div class="stat-card green">
-                    <span>☁</span><p>Habits completed</p>
-                    <h2 id="progressHabits">0</h2>
-                </div>
-            </div>
-
-            <div class="panel">
-                <h2>My progress notes</h2>
-                <textarea class="voice-area" data-key="progressNotes"
-                    placeholder="What have you achieved recently?"></textarea>
-                <button class="save-button" data-save="progressNotes">Save notes</button>
-                <button class="mic-button" data-mic="progressNotes">🎙 Speak instead</button>
-            </div>
-        </section>
-
-
-        <!-- SETTINGS -->
-        <section class="page" id="settings">
-            <div class="page-heading">
-                <p class="eyebrow">MAKE THIS SPACE YOURS</p>
-                <h1>Settings ⚙</h1>
-                <p class="subtitle">Customise your dashboard.</p>
-            </div>
-
-            <div class="panel">
-                <h2>Change your colour theme</h2>
-                <p class="subtitle">Choose a colour palette for your website.</p>
-
-                <div class="theme-options">
-                    <button data-theme="pink">Pink</button>
-                    <button data-theme="lavender">Lavender</button>
-                    <button data-theme="sage">Sage</button>
-                    <button data-theme="peach">Peach</button>
-                </div>
-            </div>
-
-            <div class="panel">
-                <h2>Your information</h2>
-                <p class="subtitle">Your notes and lists are saved in this browser.</p>
-                <button id="clearData" class="clear-button">Clear all saved information</button>
-            </div>
-        </section>
-
-    </main>
-</div>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
