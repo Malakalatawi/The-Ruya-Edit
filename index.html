@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Life Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR: stays visible on every page -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">✿</span>
+            <h2>My Space</h2>
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <button class="nav-link active" data-page="home">⌂ Home</button>
+            <button class="nav-link" data-page="planner">▦ Daily planner</button>
+            <button class="nav-link" data-page="habits">♡ Habit tracker</button>
+            <button class="nav-link" data-page="life">✧ The life I love</button>
+            <button class="nav-link" data-page="goals">◎ My goals</button>
+            <button class="nav-link" data-page="vision">☁ Vision board</button>
+            <button class="nav-link" data-page="cool">☆ Cool things</button>
+            <button class="nav-link" data-page="progress">↗ Progress</button>
+            <button class="nav-link" data-page="settings">⚙ Settings</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>A little progress every day ✿</p>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HOME PAGE -->
+        <section class="page active" id="home">
+
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL SPACE</p>
+                    <h1>Welcome back! <span>♡</span></h1>
+                    <p class="subtitle">Make today a little more meaningful.</p>
+                </div>
+                <div class="date-box" id="todayDate"></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card pink">
+                    <span>♡</span>
+                    <p>Tasks completed</p>
+                    <h2 id="completedCount">0</h2>
+                </div>
+
+                <div class="stat-card purple">
+                    <span>✧</span>
+                    <p>Tasks remaining</p>
+                    <h2 id="remainingCount">0</h2>
+                </div>
+
+                <div class="stat-card yellow">
+                    <span>☆</span>
+                    <p>My goals</p>
+                    <h2 id="goalCount">0</h2>
+                </div>
+
+                <div class="stat-card green">
+                    <span>☁</span>
+                    <p>Habits completed</p>
+                    <h2 id="habitCount">0</h2>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">STAY ON TRACK</p>
+                            <h2>Today's tasks</h2>
+                        </div>
+                        <span class="small-icon">✧</span>
+                    </div>
+
+                    <form id="homeTaskForm" class="add-form">
+                        <input type="text" id="homeTaskInput"
+                               placeholder="Add something to do..." required>
+                        <button type="submit" class="add-button">+</button>
+                    </form>
+
+                    <ul id="homeTaskList" class="task-list"></ul>
+                </div>
+
+                <div class="panel calendar-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">PLAN YOUR MONTH</p>
+                            <h2 id="calendarMonth"></h2>
+                        </div>
+                        <div class="calendar-controls">
+                            <button id="prevMonth" aria-label="Previous month">‹</button>
+                            <button id="nextMonth" aria-label="Next month">›</button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-grid" id="calendarDays"></div>
+                </div>
+
+            </div>
+
+            <div class="panel schedule-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">MAKE TIME FOR WHAT MATTERS</p>
+                        <h2>My daily schedule</h2>
+                    </div>
+                    <button class="text-button" data-go="planner">View planner →</button>
+                </div>
+
+                <div class="schedule-list">
+                    <div class="schedule-item">
+                        <span>08:00</span>
+                        <div><strong>Morning routine</strong><p>Start the day slowly</p></div>
+                    </div>
+                    <div class="schedule-item">
+                        <span>10:00</span>
+                        <div><strong>Study time</strong><p>Focus on your priorities</p></div>
+                    </div>
+                    <div class="schedule-item">
+                        <span>14:00</span>
+                        <div><strong>Personal time</strong><p>Make time for yourself</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+                        <h2>Other parts of my life</h2>
+                    </div>
+                </div>
+
+                <div class="folder-grid">
+                    <button class="folder-card folder-pink" data-folder="Personal Growth">
+                        <span>🌷</span><strong>Personal Growth</strong><small>Learn and improve</small>
+                    </button>
+                    <button class="folder-card folder-purple" data-folder="Self Care">
+                        <span>🧸</span><strong>Self Care</strong><small>Look after yourself</small>
+                    </button>
+                    <button class="folder-card folder-yellow" data-folder="Education">
+                        <span>📚</span><strong>Education</strong><small>Study and learning</small>
+                    </button>
+                    <button class="folder-card folder-green" data-folder="Lifestyle">
+                        <span>🌿</span><strong>Lifestyle</strong><small>Your everyday life</small>
+                    </button>
+                    <button class="folder-card folder-blue" data-folder="Dreams">
+                        <span>☁️</span><strong>Dreams</strong><small>Things you wish for</small>
+                    </button>
+                    <button class="folder-card folder-orange" data-folder="Relationships">
+                        <span>♡</span><strong>Relationships</strong><small>People who matter</small>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- DAILY PLANNER -->
+        <section class="page" id="planner">
+            <div class="page-heading">
+                <p class="eyebrow">ORGANISE YOUR DAY</p>
+                <h1>Daily planner ♡</h1>
+                <p class="subtitle">Write down what you need to get done.</p>
+            </div>
+
+            <div class="panel">
+                <h2>My planner notes</h2>
+                <textarea class="voice-area" data-key="plannerNotes"
+                    placeholder="What is on your mind today?"></textarea>
+                <button class="save-button" data-save="plannerNotes">Save notes</button>
+                <button class="mic-button" data-mic="plannerNotes">🎙 Speak instead</button>
+            </div>
+
+            <div class="panel">
+                <h2>My task list</h2>
+                <form id="plannerTaskForm" class="add-form">
+                    <input id="plannerTaskInput" placeholder="Add a task..." required>
+                    <button class="add-button">+</button>
+                </form>
+                <ul id="plannerTaskList" class="task-list"></ul>
+            </div>
+        </section>
+
+
+        <!-- HABIT TRACKER -->
+        <section class="page" id="habits">
+            <div class="page-heading">
+                <p class="eyebrow">SMALL STEPS ADD UP</p>
+                <h1>Habit tracker ✧</h1>
+                <p class="subtitle">Keep track of the habits you want to build.</p>
+            </div>
+
+            <div class="panel">
+                <h2>My daily habits</h2>
+                <div id="habitList"></div>
+                <form id="habitForm" class="add-form">
+                    <input id="habitInput" placeholder="Add a new habit..." required>
+                    <button class="add-button">+</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Habit notes</h2>
+                <textarea class="voice-area" data-key="habitNotes"
+                    placeholder="How are your habits going?"></textarea>
+                <button class="save-button" data-save="habitNotes">Save notes</button>
+                <button class="mic-button" data-mic="habitNotes">🎙 Speak instead</button>
+            </div>
+        </section>
+
+
+        <!-- THE LIFE I LOVE -->
+        <section class="page" id="life">
+            <div class="page-heading">
+                <p class="eyebrow">MAKE SPACE FOR EVERYTHING</p>
+                <h1>The life I love ♡</h1>
+                <p class="subtitle">Choose an area of your life to organise.</p>
+            </div>
+
+            <div class="folder-grid">
+                <button class="folder-card folder-pink" data-folder="Personal Growth">
+                    <span>🌷</span><strong>Personal Growth</strong><small>Learn and improve</small>
+                </button>
+                <button class="folder-card folder-purple" data-folder="Self Care">
+                    <span>🧸</span><strong>Self Care</strong><small>Look after yourself</small>
+                </button>
+                <button class="folder-card folder-yellow" data-folder="Education">
+                    <span>📚</span><strong>Education</strong><small>Study and learning</small>
+                </button>
+                <button class="folder-card folder-green" data-folder="Lifestyle">
+                    <span>🌿</span><strong>Lifestyle</strong><small>Your everyday life</small>
+                </button>
+                <button class="folder-card folder-blue" data-folder="Dreams">
+                    <span>☁️</span><strong>Dreams</strong><small>Things you wish for</small>
+                </button>
+                <button class="folder-card folder-orange" data-folder="Relationships">
+                    <span>♡</span><strong>Relationships</strong><small>People who matter</small>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- INDIVIDUAL FOLDER PAGE -->
+        <section class="page" id="folder">
+            <button class="back-button" data-go="life">← Back to my folders</button>
+
+            <div class="page-heading">
+                <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                <h1 id="folderTitle">My folder ♡</h1>
+                <p class="subtitle">Write your thoughts, make lists and keep everything together.</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>My notes</h2>
+                    <span>✎</span>
+                </div>
+
+                <textarea class="voice-area" id="folderNotes"
+                    placeholder="Write anything you want to remember..."></textarea>
+
+                <button class="save-button" id="saveFolderNotes">Save notes</button>
+                <button class="mic-button" data-mic="folderNotes">🎙 Speak instead</button>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>My list</h2>
+                    <span>♡</span>
+                </div>
+
+                <form id="folderTaskForm" class="add-form">
+                    <input id="folderTaskInput" placeholder="Add something to your list..." required>
+                    <button class="add-button">+</button>
+                </form>
+
+                <ul id="folderTaskList" class="task-list"></ul>
+            </div>
+        </section>
+
+
+        <!-- GOALS -->
+        <section class="page" id="goals">
+            <div class="page-heading">
+                <p class="eyebrow">THINK ABOUT YOUR FUTURE</p>
+                <h1>My goals ✧</h1>
+                <p class="subtitle">Keep your goals somewhere you can always see them.</p>
+            </div>
+
+            <div class="panel">
+                <h2>My goals</h2>
+                <form id="goalForm" class="add-form">
+                    <input id="goalInput" placeholder="Write a goal..." required>
+                    <button class="add-button">+</button>
+                </form>
+                <ul id="goalList" class="task-list"></ul>
+            </div>
+
+            <div class="panel">
+                <h2>Why these goals matter to me</h2>
+                <textarea class="voice-area" data-key="goalNotes"
+                    placeholder="Write about what you want to achieve..."></textarea>
+                <button class="save-button" data-save="goalNotes">Save notes</button>
+                <button class="mic-button" data-mic="goalNotes">🎙 Speak instead</button>
+            </div>
+        </section>
+
+
+        <!-- VISION BOARD -->
+        <section class="page" id="vision">
+            <div class="page-heading">
+                <p class="eyebrow">PICTURE YOUR FUTURE</p>
+                <h1>My vision board ☁</h1>
+                <p class="subtitle">Write down the things you want your future to look like.</p>
+            </div>
+
+            <div class="panel">
+                <h2>My dream life</h2>
+                <textarea class="voice-area" data-key="visionNotes"
+                    placeholder="Describe the life you want to create..."></textarea>
+                <button class="save-button" data-save="visionNotes">Save notes</button>
+                <button class="mic-button" data-mic="visionNotes">🎙 Speak instead</button>
+            </div>
+
+            <div class="panel">
+                <h2>Things I want to experience</h2>
+                <textarea class="voice-area" data-key="visionExperiences"
+                    placeholder="Places to visit, things to try, memories to make..."></textarea>
+                <button class="save-button" data-save="visionExperiences">Save notes</button>
+                <button class="mic-button" data-mic="visionExperiences">🎙 Speak instead</button>
+            </div>
+        </section>
+
+
+        <!-- COOL THINGS -->
+        <section class="page" id="cool">
+            <div class="page-heading">
+                <p class="eyebrow">A LITTLE COLLECTION OF IDEAS</p>
+                <h1>Cool things ☆</h1>
+                <p class="subtitle">Save ideas, inspiration and things you discover.</p>
+            </div>
+
+            <div class="panel">
+                <h2>Things I want to remember</h2>
+                <textarea class="voice-area" data-key="coolNotes"
+                    placeholder="Write your ideas here..."></textarea>
+                <button class="save-button" data-save="coolNotes">Save notes</button>
+                <button class="mic-button" data-mic="coolNotes">🎙 Speak instead</button>
+            </div>
+        </section>
+
+
+        <!-- PROGRESS -->
+        <section class="page" id="progress">
+            <div class="page-heading">
+                <p class="eyebrow">LOOK HOW FAR YOU HAVE COME</p>
+                <h1>Progress & consistency ♡</h1>
+                <p class="subtitle">Every little step counts.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card pink">
+                    <span>♡</span><p>Tasks completed</p>
+                    <h2 id="progressCompleted">0</h2>
+                </div>
+                <div class="stat-card purple">
+                    <span>✧</span><p>Goals added</p>
+                    <h2 id="progressGoals">0</h2>
+                </div>
+                <div class="stat-card green">
+                    <span>☁</span><p>Habits completed</p>
+                    <h2 id="progressHabits">0</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>My progress notes</h2>
+                <textarea class="voice-area" data-key="progressNotes"
+                    placeholder="What have you achieved recently?"></textarea>
+                <button class="save-button" data-save="progressNotes">Save notes</button>
+                <button class="mic-button" data-mic="progressNotes">🎙 Speak instead</button>
+            </div>
+        </section>
+
+
+        <!-- SETTINGS -->
+        <section class="page" id="settings">
+            <div class="page-heading">
+                <p class="eyebrow">MAKE THIS SPACE YOURS</p>
+                <h1>Settings ⚙</h1>
+                <p class="subtitle">Customise your dashboard.</p>
+            </div>
+
+            <div class="panel">
+                <h2>Change your colour theme</h2>
+                <p class="subtitle">Choose a colour palette for your website.</p>
+
+                <div class="theme-options">
+                    <button data-theme="pink">Pink</button>
+                    <button data-theme="lavender">Lavender</button>
+                    <button data-theme="sage">Sage</button>
+                    <button data-theme="peach">Peach</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Your information</h2>
+                <p class="subtitle">Your notes and lists are saved in this browser.</p>
+                <button id="clearData" class="clear-button">Clear all saved information</button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
